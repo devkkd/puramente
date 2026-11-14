@@ -72,14 +72,14 @@ export default function HeroSection() {
       id: 3,
       desktopImage: "/images/home/heroBanner4.png", 
       mobileImage: "/images/home/mobileBanner4.png", 
-      altText: "Puramente International New Collection 4",
+      altText: "Puramente International New Collection 4",  
     },
-     {
-      id: 4,
-      desktopImage: "/images/home/heroBanner2.png", 
-      mobileImage: "/images/home/mobileBanner3.png", 
-      altText: "Puramente International New Collection 2",
-    },
+    //  {
+    //   id: 4,
+    //   desktopImage: "/images/home/heroBanner2.png", 
+    //   mobileImage: "/images/home/mobileBanner3.png", 
+    //   altText: "Puramente International New Collection 2",
+    // },
     //  {
     //   id: 1,
     //   desktopImage: "/images/home/heroBanner5.PNG", 
