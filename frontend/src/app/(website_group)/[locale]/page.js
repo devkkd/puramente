@@ -18,6 +18,7 @@ const VideoPlayer = dynamic(() => import('@/components/VideoPlayer'))
 const Testimonials = dynamic(() => import('@/components/Testimonials'))
 const ExploreMore = dynamic(() => import('@/components/ExploreMore'))
 const Blog = dynamic(() => import('@/components/Blog'))
+const SalesAgentSection = dynamic(() => import('@/components/SalesAgentSection'))
 const SEOContentSection = dynamic(() => import('@/components/SEOContentSection'))
 
 export function generateStaticParams() {
@@ -49,6 +50,7 @@ export default async function LocaleHomePage({ params }) {
       <Testimonials />
       <ExploreMore />
       <Blog />
+      <SalesAgentSection />
       <SEOContentSection />
     </div>
   )

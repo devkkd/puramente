@@ -1,4 +1,4 @@
-﻿/**
+/**
  * API Client for Puramente Admin Dashboard
  */
 
@@ -1179,3 +1179,85 @@ export async function submitOrderRequest(payload) {
 }
 
 
+
+
+/**
+ * Submit a Sales Agent partnership request (public)
+ */
+export async function submitSalesAgentRequest(data) {
+  try {
+    const response = await apiClient.post('/api/sales-agents/submit', data);
+    return {
+      success: true,
+      data: response.data.data || response.data,
+      message: response.data.message
+    };
+  } catch (error) {
+    console.error('Error submitting sales agent request:', error);
+    return {
+      success: false,
+      error: error.response?.data?.error || error.message,
+      data: null
+    };
+  }
+}
+
+/**
+ * Get all Sales Agent requests (admin)
+ */
+export async function getAdminSalesAgentRequests() {
+  try {
+    const response = await apiClient.get('/api/sales-agents/admin/all');
+    return {
+      success: true,
+      data: response.data.data || []
+    };
+  } catch (error) {
+    console.error('Error fetching sales agent requests:', error);
+    return {
+      success: false,
+      error: error.response?.data?.error || error.message,
+      data: []
+    };
+  }
+}
+
+/**
+ * Update Sales Agent request status (admin)
+ */
+export async function updateSalesAgentRequestStatus(id, status) {
+  try {
+    const response = await apiClient.put(`/api/sales-agents/admin/${id}/status`, { status });
+    return {
+      success: true,
+      data: response.data.data || response.data
+    };
+  } catch (error) {
+    console.error('Error updating sales agent status:', error);
+    return {
+      success: false,
+      error: error.response?.data?.error || error.message,
+      data: null
+    };
+  }
+}
+
+/**
+ * Delete Sales Agent request (admin)
+ */
+export async function deleteAdminSalesAgentRequest(id) {
+  try {
+    const response = await apiClient.delete(`/api/sales-agents/admin/${id}`);
+    return {
+      success: true,
+      data: response.data.data || response.data
+    };
+  } catch (error) {
+    console.error('Error deleting sales agent request:', error);
+    return {
+      success: false,
+      error: error.response?.data?.error || error.message,
+      data: null
+    };
+  }
+}

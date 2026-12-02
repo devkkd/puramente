@@ -15,11 +15,12 @@ import {
   Mail,
   FileText,
   Clapperboard, // <-- IMPORTED CLAPPERBOARD FOR INSTA VIDEOS
+  Briefcase,
   Menu, 
   X,
   LogOut
 } from "lucide-react";
-import { getAdminCustomRequests, getAdminOrders, getAdminContactEnquiries } from "@/lib/api";
+import { getAdminCustomRequests, getAdminOrders, getAdminContactEnquiries, getAdminSalesAgentRequests } from "@/lib/api";
 
 export default function AdminLayout({ children }) {
   const pathname = usePathname();
@@ -28,6 +29,7 @@ export default function AdminLayout({ children }) {
   const [pendingRequestsCount, setPendingRequestsCount] = useState(0);
   const [pendingOrdersCount, setPendingOrdersCount] = useState(0);
   const [unreadContactCount, setUnreadContactCount] = useState(0);
+  const [pendingSalesAgentsCount, setPendingSalesAgentsCount] = useState(0);
   
   // Mobile sidebar state
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -52,10 +54,11 @@ export default function AdminLayout({ children }) {
 
     const fetchBadgeCounts = async () => {
       try {
-        const [customRes, ordersRes, contactRes] = await Promise.all([
+        const [customRes, ordersRes, contactRes, salesAgentRes] = await Promise.all([
           getAdminCustomRequests(),
           getAdminOrders(),
-          getAdminContactEnquiries()
+          getAdminContactEnquiries(),
+          getAdminSalesAgentRequests()
         ]);
 
         if (customRes.success) {
@@ -71,6 +74,11 @@ export default function AdminLayout({ children }) {
         if (contactRes.success) {
           const unreadContact = contactRes.data.filter(enq => (enq.status || "Unread") === "Unread").length;
           setUnreadContactCount(unreadContact);
+        }
+
+        if (salesAgentRes.success) {
+          const pendingSalesAgents = salesAgentRes.data.filter(req => (req.status || "Pending") === "Pending").length;
+          setPendingSalesAgentsCount(pendingSalesAgents);
         }
       } catch (err) {
         console.error("Failed to fetch badge counts", err);
@@ -89,6 +97,7 @@ export default function AdminLayout({ children }) {
     { name: "Shop Orders", href: "/admin/orders", icon: ClipboardList, badge: pendingOrdersCount },
     { name: "Custom Requests", href: "/admin/custom-requests", icon: Wand2, badge: pendingRequestsCount },
     { name: "Contact Enquiries", href: "/admin/contact", icon: Mail, badge: unreadContactCount },
+    { name: "Sales Agents", href: "/admin/sales-agents", icon: Briefcase, badge: pendingSalesAgentsCount },
     { name: "Users", href: "/admin/users", icon: Users },
     { name: "Insta Videos", href: "/admin/insta", icon: Clapperboard },
     { name: "Blog", href: "/admin/blog", icon: FileText }

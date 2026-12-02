@@ -1,4 +1,4 @@
-﻿require("dotenv").config();
+require("dotenv").config();
 // Fix for DNS SRV resolution (required for MongoDB Atlas on some systems)
 // const dns = require("dns");
 // dns.setServers(["8.8.8.8", "8.8.4.4", "1.1.1.1"]);
@@ -45,6 +45,7 @@ const customRequestRoutes = require("./routes/customRequestRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 const blogRoutes = require("./routes/blogRoutes");
 const instaRoutes = require("./routes/instaRoutes");
+const salesAgentRoutes = require("./routes/salesAgentRoutes");
 
 // MOUNT ROUTES
 app.use("/api/categories", categoryRoutes);
@@ -56,6 +57,7 @@ app.use("/api/custom-requests", customRequestRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/insta", instaRoutes);
+app.use("/api/sales-agents", salesAgentRoutes);
 
 app.get("/", (req, res) => {
   res.send("Puramente API running");

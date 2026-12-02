@@ -213,12 +213,14 @@ export default function Header() {
     { name: "Home", href: "/", isBold: true },
     { name: "Our Story", href: "/ourStory" },
     { name: "✦ New In", href: "/new-in" },
+   
   ];
 
   const rightNavLinks = [
     { name: "Make your Design", href: "/custom" },
     { name: "Exhibitions", href: "/exhibitions" },
     { name: "Fair Trade Practicing", href: "/fair-trade" },
+     { name: "Blogs", href: "/blogs" },
     { name: "Contact Us", href: "/contact" },
   ];
 
@@ -447,9 +449,9 @@ export default function Header() {
           <div className="max-w-[1400px] mx-auto px-6 py-1 flex items-center justify-between">
             
             {/* Empty space for alignment since slider moved up */}
-            <div className="w-48 hidden lg:block"></div>
+            <div className="w-30 hidden lg:block"></div>
 
-            <nav className="flex items-center justify-center space-x-8">
+            <nav className="flex items-center justify-center  space-x-6">
               {mainNavLinks.map((link, index) => (
                 <Link key={index} href={link.href} className={`text-sm tracking-wide hover:text-white/80 transition-colors ${link.isBold ? "font-bold" : "font-medium"}`}>{link.name}</Link>
               ))}

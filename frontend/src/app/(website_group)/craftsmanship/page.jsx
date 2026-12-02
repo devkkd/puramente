@@ -57,17 +57,17 @@ export default function CraftsmanshipPage() {
       </section>
 
       {/* --- THE ART OF THE KARIGAR SECTION --- */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+      {/* <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 items-start">
           
-          {/* Left Heading */}
+        
           <div className="lg:pr-8">
             <h2 className="font-playfair text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
               <span className="italic text-[#00a3c4] font-medium pr-1.5">The</span> Art of the Karigar
             </h2>
           </div>
 
-          {/* Right Text */}
+          
           <div className="space-y-6 text-sm font-normal text-gray-700 leading-relaxed">
             <p>
               Jaipur's jewellery tradition stretches back to the founding of the city in 1727, when Maharaja Sawai Jai Singh II invited master craftspeople from across the subcontinent to build his new capital. Nearly 300 years later, that generational wisdom endures in the hands of Puramente's artisans.
@@ -78,9 +78,9 @@ export default function CraftsmanshipPage() {
           </div>
 
         </div>
-      </section>
+      </section> */}
 
-      {/* --- LARGE IMAGE SECTION --- */}
+{/*     
       <section className="w-full bg-gray-100 mb-20">
         <div className="w-full  relative">
           <img 
@@ -89,13 +89,13 @@ export default function CraftsmanshipPage() {
             className="w-full h-full object-contain"
           />
         </div>
-      </section>
+      </section> */}
 
       {/* --- TECHNIQUES GRID SECTION --- */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-32">
+      {/* <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-32"> */}
         
         {/* Top Row: 3 Items */}
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200 border-b border-gray-200 pb-12 mb-12">
+        {/* <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200 border-b border-gray-200 pb-12 mb-12">
           
           <div className="px-6 py-8 md:py-0 flex flex-col items-center text-center">
             <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-4">Kundan Setting</h3>
@@ -118,10 +118,10 @@ export default function CraftsmanshipPage() {
             </p>
           </div>
 
-        </div>
+        </div> */}
 
         {/* Bottom Row: 2 Items Centered */}
-        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200 max-w-4xl mx-auto">
+        {/* <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200 max-w-4xl mx-auto">
           
           <div className="px-6 py-8 md:py-0 flex flex-col items-center text-center">
             <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-4">Filigree & Wire Work</h3>
@@ -137,9 +137,9 @@ export default function CraftsmanshipPage() {
             </p>
           </div>
 
-        </div>
+        </div> */}
 
-      </section>
+      {/* </section> */}
 
       {/* --- THE MAKING OF A PURAMENTE PIECE SECTION --- */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
