@@ -4,8 +4,10 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import AddToCartButton from "./AddToCartButton";
+import { getProductSlug } from "@/lib/productUtils";
 
 export default function ProductCard({ product, onCardClick }) {
+  const productSlug = getProductSlug(product);
   const handleNavigationIntercept = () => {
     if (onCardClick) {
       onCardClick(product._id);
@@ -18,7 +20,7 @@ export default function ProductCard({ product, onCardClick }) {
       className="flex flex-col group w-full relative"
     >
       <Link 
-        href={`/product/${product._id}`} 
+        href={`/product/${productSlug}`} 
         className="flex flex-col"
         onClick={handleNavigationIntercept}
         scroll={false}

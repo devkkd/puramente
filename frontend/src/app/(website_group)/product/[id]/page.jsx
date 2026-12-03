@@ -1,10 +1,11 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState, useRef, useLayoutEffect } from "react";
 import { useParams } from "next/navigation";
 import Head from "next/head";
 import { Heart, Share } from "lucide-react";
-import { getProductById } from "@/lib/api"; 
+import { getProductById, getProductBySlug } from "@/lib/api"; 
+import { getProductSlug } from "@/lib/productUtils"; 
 import { getProductSchema, extractSeoData } from "@/lib/seoMeta";
 import StructuredData from "@/components/StructuredData";
 import ProdOptions from "@/components/ProdOptions"; 
@@ -45,10 +46,18 @@ export default function ProductDetailPage() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const response = await getProductById(id);
+        const isObjectId = /^[0-9a-f]{24}$/i.test(id);
+        const response = isObjectId
+          ? await getProductById(id)
+          : await getProductBySlug(id);
         if (response.success && response.data) {
           const productData = Array.isArray(response.data) ? response.data[0] : response.data;
           setProduct(productData);
+          const canonicalSlug = getProductSlug(productData);
+          // If visited with legacy Mongo _id URL, update browser URL to full productName slug without reload
+          if (isObjectId && canonicalSlug && typeof window !== "undefined") {
+            window.history.replaceState(null, "", `/product/${canonicalSlug}`);
+          }
           // Use saved schema from DB if available, otherwise auto-generate
           const schema = productData?.seo?.schema || getProductSchema(productData);
           setProductSchema(schema);

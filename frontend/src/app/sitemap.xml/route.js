@@ -1,4 +1,5 @@
 // src/app/sitemap.xml/route.js - Dynamic sitemap generation
+import { getProductSlug } from '@/lib/productUtils';
 
 const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_URL || 'https://puramente.com';
 
@@ -72,7 +73,7 @@ export async function GET() {
     // Add dynamic product pages
     products.forEach((product) => {
       urls.push({
-        url: `${baseUrl}/product/${product._id}`,
+        url: `${baseUrl}/product/${getProductSlug(product)}`,
         lastModified: product.updatedAt || new Date(),
         changeFrequency: 'monthly',
         priority: product.bestSeller ? 0.8 : 0.7

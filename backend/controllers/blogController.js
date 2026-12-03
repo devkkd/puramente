@@ -27,11 +27,13 @@ const normalizeSchemaMarkup = (schema) => {
 
 exports.createBlog = async (req, res) => {
   try {
-    const { title, excerpt, content, metaTitle, metaDescription, schema } = req.body;
+    const { title, excerpt, content, metaTitle, metaDescription, schema, country } = req.body;
     if (!req.file) return res.status(400).json({ error: "Blog image is required." });
 
     const imageUrl = await uploadToCloudflare(req.file);
     const normalizedSchema = normalizeSchemaMarkup(schema);
+    const cleanCountry = country && country !== "Select Country" ? String(country).trim() : "";
+    const countrySlug = cleanCountry ? slugify(cleanCountry) : "";
     
     // Ensure unique slug
     let baseSlug = slugify(title);
@@ -42,7 +44,18 @@ exports.createBlog = async (req, res) => {
       counter++;
     }
 
-    const newBlog = new Blog({ title, slug, excerpt, content, imageUrl, metaTitle, metaDescription, schema: normalizedSchema });
+    const newBlog = new Blog({
+      title,
+      slug,
+      country: cleanCountry,
+      countrySlug,
+      excerpt,
+      content,
+      imageUrl,
+      metaTitle,
+      metaDescription,
+      schema: normalizedSchema
+    });
     await newBlog.save();
 
     res.status(201).json({ success: true, data: newBlog });
@@ -57,7 +70,12 @@ exports.createBlog = async (req, res) => {
 
 exports.getBlogs = async (req, res) => {
   try {
-    const blogs = await Blog.find().sort({ createdAt: -1 });
+    const filter = {};
+    if (req.query.country && req.query.country !== "all") {
+      const normalizedCountrySlug = slugify(String(req.query.country));
+      filter.countrySlug = normalizedCountrySlug;
+    }
+    const blogs = await Blog.find(filter).sort({ createdAt: -1 });
     res.status(200).json({ success: true, data: blogs });
   } catch (error) {
     res.status(500).json({ error: "Server error" });
@@ -93,7 +111,7 @@ exports.getBlogById = async (req, res) => {
 // --- NEW: Update Blog ---
 exports.updateBlog = async (req, res) => {
   try {
-    const { title, excerpt, content, metaTitle, metaDescription, schema } = req.body;
+    const { title, excerpt, content, metaTitle, metaDescription, schema, country } = req.body;
     let blog = await Blog.findById(req.params.id);
     
     if (!blog) return res.status(404).json({ error: "Blog not found" });
@@ -106,6 +124,12 @@ exports.updateBlog = async (req, res) => {
       metaDescription,
       schema: normalizeSchemaMarkup(schema)
     };
+
+    if (country !== undefined) {
+      const cleanCountry = country && country !== "Select Country" ? String(country).trim() : "";
+      updates.country = cleanCountry;
+      updates.countrySlug = cleanCountry ? slugify(cleanCountry) : "";
+    }
 
     // If a new image was uploaded, process it
     if (req.file) {

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import BlogCard from "./BlogCard";
 import { getBlogs } from "@/lib/api"; 
+import { getBlogUrl } from "@/lib/blogUtils"; 
 
 export default function Blog() {
   const [blogs, setBlogs] = useState([]);
@@ -129,7 +130,8 @@ export default function Blog() {
                   title: blog.title,
                   excerpt: blog.excerpt,
                   image: blog.imageUrl,
-                  link: `/blog/${blog.slug}`,
+                  country: blog.country || "",
+                  link: getBlogUrl(blog),
                 };
 
                 // Calculate staggered animation delay

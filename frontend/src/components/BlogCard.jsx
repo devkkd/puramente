@@ -21,6 +21,11 @@ export default function BlogCard({ post }) {
 
       {/* Blog Details */}
       <div className="flex flex-col flex-grow px-1 sm:px-0">
+        {post.country && (
+          <span className="inline-block w-fit mb-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E2FCFF] text-[#0082A4] border border-[#00a3c4]/20">
+            {post.country}
+          </span>
+        )}
         <h3 className="font-bold text-lg md:text-lg text-gray-900 mb-2 lg:mb-4 leading-snug line-clamp-2">
           {post.title}
         </h3>

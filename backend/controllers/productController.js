@@ -1,4 +1,4 @@
-﻿const Product = require("../models/Product");
+const Product = require("../models/Product");
 const Category = require("../models/Category");
 const { uploadToCloudflare } = require("../utils/upload");
 const { sanitizeSeoFields, generateProductSchema } = require("../utils/seoHelper");
@@ -6,6 +6,50 @@ const xlsx = require("xlsx");
 
 // Helper: Validate MongoDB ObjectId format (24 hex chars)
 const isValidObjectId = (id) => /^[0-9a-f]{24}$/.test(id);
+
+const slugifyProductName = (text = "") =>
+  String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "");
+
+const escapeRegex = (str = "") =>
+  String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+async function generateUniqueProductSlug(productName, designCode, excludeId = null) {
+  const baseSlug = slugifyProductName(productName) || slugifyProductName(designCode);
+  const excludeQuery = excludeId ? { _id: { $ne: excludeId } } : {};
+
+  if (!(await Product.findOne({ slug: baseSlug, ...excludeQuery }))) {
+    return baseSlug;
+  }
+
+  const codeSlug = slugifyProductName(designCode);
+  const withCode = codeSlug ? `${baseSlug}-${codeSlug}` : `${baseSlug}-2`;
+  if (!(await Product.findOne({ slug: withCode, ...excludeQuery }))) {
+    return withCode;
+  }
+
+  let counter = 2;
+  while (await Product.findOne({ slug: `${baseSlug}-${counter}`, ...excludeQuery })) {
+    counter++;
+  }
+  return `${baseSlug}-${counter}`;
+}
+
+async function findProductBySlugOrName(normalizedSlug) {
+  const product = await Product.findOne({ slug: normalizedSlug }).populate("category", "name");
+  if (product) return product;
+
+  // Fallback: match by full slugified productName (handles existing DB products whose stored slug had -designCode)
+  const candidates = await Product.find({}, { _id: 1, productName: 1, slug: 1 });
+  const matched =
+    candidates.find((p) => slugifyProductName(p.productName) === normalizedSlug) ||
+    candidates.find((p) => p.slug && p.slug.toLowerCase() === normalizedSlug);
+  if (!matched) return null;
+
+  return Product.findById(matched._id).populate("category", "name");
+}
 
 // --- EXISTING: Create a new product ---
 exports.createProduct = async (req, res) => {
@@ -21,8 +65,7 @@ exports.createProduct = async (req, res) => {
       return res.status(404).json({ error: "Category not found." });
     }
 
-    const baseSlug = productName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
-    const generatedSlug = `${baseSlug}-${designCode.toLowerCase()}`;
+    const generatedSlug = await generateUniqueProductSlug(productName, designCode);
 
     const imageUrl = await uploadToCloudflare(req.file);
 
@@ -74,13 +117,13 @@ exports.getProducts = async (req, res) => {
   }
 };
 
-// --- NEW: Get single product by ID ---
+// --- NEW: Get single product by ID (also accepts slug fallback) ---
 exports.getProductById = async (req, res) => {
   try {
-    if (!isValidObjectId(req.params.id)) {
-      return res.status(400).json({ error: "Invalid product ID format" });
-    }
-    const product = await Product.findById(req.params.id).populate("category", "name");
+    const identifier = String(req.params.id || "").trim();
+    const product = isValidObjectId(identifier)
+      ? await Product.findById(identifier).populate("category", "name")
+      : await findProductBySlugOrName(identifier.toLowerCase());
 
     if (!product) {
       return res.status(404).json({ error: "Product not found" });
@@ -102,7 +145,8 @@ exports.getProductById = async (req, res) => {
 // --- NEW: Get single product by Slug ---
 exports.getProductBySlug = async (req, res) => {
   try {
-    const product = await Product.findOne({ slug: req.params.slug }).populate("category", "name");
+    const normalizedSlug = String(req.params.slug || "").trim().toLowerCase();
+    const product = await findProductBySlugOrName(normalizedSlug);
 
     if (!product) {
       return res.status(404).json({ error: "Product not found" });
@@ -155,8 +199,7 @@ exports.updateProduct = async (req, res) => {
       const nameToUse = updates.productName || product.productName;
       const codeToUse = updates.designCode || product.designCode;
 
-      const baseSlug = nameToUse.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
-      updates.slug = `${baseSlug}-${codeToUse.toLowerCase()}`;
+      updates.slug = await generateUniqueProductSlug(nameToUse, codeToUse, req.params.id);
     }
 
     // 5. Update in DB
@@ -322,9 +365,12 @@ exports.bulkUploadProducts = async (req, res) => {
 
           const categoryId = matchedCategory._id;
 
-          // 2. Generate slug
-          const baseSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
-          const generatedSlug = `${baseSlug}-${code.toLowerCase()}`;
+          // 2. Generate slug (full productName first; append designCode only on collision)
+          const baseSlug = slugifyProductName(name) || slugifyProductName(code);
+          let generatedSlug = baseSlug;
+          if (existingSlugs.has(generatedSlug.toLowerCase()) || insertedSlugsInBatch.has(generatedSlug.toLowerCase())) {
+            generatedSlug = `${baseSlug}-${slugifyProductName(code)}`;
+          }
 
           // 3. Prevent duplicate designCode / slug
           if (existingDesignCodes.has(code.toUpperCase()) || insertedDesignCodesInBatch.has(code.toUpperCase())) {

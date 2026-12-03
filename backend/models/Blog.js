@@ -4,6 +4,8 @@ const blogSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    country: { type: String, default: "", trim: true },
+    countrySlug: { type: String, default: "", lowercase: true, trim: true },
     excerpt: { type: String, required: true },
     content: { type: String, required: true },
     imageUrl: { type: String, required: true },

@@ -21,6 +21,7 @@ import {
 import { getCategories, getProducts } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
+import { getProductSlug } from "@/lib/productUtils";
 
 const LANGUAGES = [
   { code: "hi", name: "Hindi" },
@@ -253,7 +254,7 @@ export default function Header() {
               {filteredResults.products.map((prod) => (
                 <Link
                   key={prod._id}
-                  href={`/product/${prod._id}`}
+                  href={`/product/${getProductSlug(prod)}`}
                   onClick={closeSearch}
                   className="flex items-center gap-4 px-3 py-2 hover:bg-[#E2FCFF] rounded-lg transition-colors group"
                 >

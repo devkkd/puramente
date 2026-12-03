@@ -1,4 +1,5 @@
 import { LOCALES } from '@/middleware';
+import { getProductSlug } from '@/lib/productUtils';
 
 // Get base URL from environment or default
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://puramentejewel.com';
@@ -40,7 +41,7 @@ export default async function sitemap() {
         const productsData = await productsRes.json();
         if (productsData.success && Array.isArray(productsData.data)) {
           products = productsData.data.map(product => ({
-            url: `${BASE_URL}/product/${product._id}`,
+            url: `${BASE_URL}/product/${getProductSlug(product)}`,
             lastModified: new Date(product.updatedAt || product.createdAt).toISOString().split('T')[0],
             changeFrequency: 'weekly',
             priority: 0.8,
@@ -61,7 +62,9 @@ export default async function sitemap() {
         const blogsData = await blogsRes.json();
         if (blogsData.success && Array.isArray(blogsData.data)) {
           blogs = blogsData.data.map(blog => ({
-            url: `${BASE_URL}/blog/${blog.slug}`,
+            url: blog.countrySlug
+              ? `${BASE_URL}/blog/${blog.countrySlug}/${blog.slug}`
+              : `${BASE_URL}/blog/${blog.slug}`,
             lastModified: new Date(blog.updatedAt || blog.createdAt).toISOString().split('T')[0],
             changeFrequency: 'weekly',
             priority: 0.7,

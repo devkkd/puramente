@@ -812,6 +812,26 @@ export async function getProductById(id) {
 }
 
 /**
+ * Get a product by Slug
+ */
+export async function getProductBySlug(slug) {
+  try {
+    const response = await apiClient.get(`/api/products/slug/${encodeURIComponent(String(slug).trim().toLowerCase())}`);
+    return {
+      success: true,
+      data: response.data.data
+    };
+  } catch (error) {
+    console.error('Error fetching product by slug:', error);
+    return {
+      success: false,
+      error: error.response?.data?.error || error.message,
+      data: null
+    };
+  }
+}
+
+/**
  * Bulk edit multiple products
  */
 export async function bulkEditProducts(productIds, updateFields) {

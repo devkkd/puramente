@@ -78,6 +78,7 @@ export default function AdminBlogsPage() {
               <tr>
                 <th className="p-5 font-semibold">Cover Image</th>
                 <th className="p-5 font-semibold">Title</th>
+                <th className="p-5 font-semibold">Country</th>
                 <th className="p-5 font-semibold">Published Date</th>
                 <th className="p-5 font-semibold text-right">Actions</th>
               </tr>
@@ -93,6 +94,15 @@ export default function AdminBlogsPage() {
                   <td className="p-5 align-middle">
                     <p className="font-bold text-gray-900 text-base mb-1">{blog.title}</p>
                     <p className="text-xs text-gray-500 line-clamp-1 max-w-md">{blog.excerpt}</p>
+                  </td>
+                  <td className="p-5 align-middle">
+                    {blog.country ? (
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E2FCFF] text-[#0082A4]">
+                        {blog.country}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-gray-400">Global</span>
+                    )}
                   </td>
                   <td className="p-5 align-middle text-gray-500 font-medium">
                     {new Date(blog.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}

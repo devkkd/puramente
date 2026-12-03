@@ -1,19 +1,52 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createBlog } from "@/lib/api";
-import { FileText, UploadCloud, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { COUNTRIES } from "@/lib/countries";
+import { FileText, UploadCloud, ArrowLeft, CheckCircle2, Table2 } from "lucide-react";
+
+const SAMPLE_HTML_TABLE = `
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Material</td>
+      <td>925 Sterling Silver / Brass</td>
+    </tr>
+    <tr>
+      <td>Plating</td>
+      <td>18kt Gold Plated / Rhodium</td>
+    </tr>
+  </tbody>
+</table>`;
 
 export default function AdminNewBlogPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState(null);
+  const contentRef = useRef(null);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleInsertTable = () => {
+    if (!contentRef.current) return;
+    const el = contentRef.current;
+    const start = el.selectionStart ?? el.value.length;
+    const end = el.selectionEnd ?? el.value.length;
+    const nextValue =
+      el.value.slice(0, start) + SAMPLE_HTML_TABLE + el.value.slice(end);
+    el.value = nextValue;
+    el.focus();
   };
 
   const handleSubmit = async (e) => {
@@ -24,7 +57,7 @@ export default function AdminNewBlogPage() {
     try {
       const res = await createBlog(formData);
       if (res.success) {
-        router.push("/admin/blogs"); 
+        router.push("/admin/blog"); 
       } else {
         alert(res.error || "Failed to create blog.");
       }
@@ -59,14 +92,32 @@ export default function AdminNewBlogPage() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           
-          <div>
-            <label className="block text-sm font-bold text-gray-700 mb-2">Blog Title <span className="text-red-500">*</span></label>
-            <input 
-              type="text" 
-              name="title" 
-              required 
-              className="w-full bg-gray-50 border border-gray-200 p-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0082A4]/20 focus:border-[#0082A4] transition-all text-sm text-gray-900" 
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-bold text-gray-700 mb-2">Blog Title <span className="text-red-500">*</span></label>
+              <input 
+                type="text" 
+                name="title" 
+                required 
+                className="w-full bg-gray-50 border border-gray-200 p-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0082A4]/20 focus:border-[#0082A4] transition-all text-sm text-gray-900" 
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-bold text-gray-700 mb-2">Country</label>
+              <select
+                name="country"
+                defaultValue=""
+                className="w-full bg-gray-50 border border-gray-200 p-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0082A4]/20 focus:border-[#0082A4] transition-all text-sm text-gray-900 cursor-pointer"
+              >
+                <option value="">All / Global (No Specific Country)</option>
+                {COUNTRIES.map((country) => (
+                  <option key={country} value={country}>
+                    {country}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <div>
@@ -81,9 +132,19 @@ export default function AdminNewBlogPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-bold text-gray-700 mb-2">Full Content (HTML Supported) <span className="text-red-500">*</span></label>
-            <p className="text-xs text-gray-500 mb-2">You can paste raw HTML here (e.g. &lt;h1&gt;, &lt;p&gt;, &lt;ul&gt;). It will be rendered beautifully on the site.</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label className="block text-sm font-bold text-gray-700">Full Content (HTML &amp; Tables Supported) <span className="text-red-500">*</span></label>
+              <button
+                type="button"
+                onClick={handleInsertTable}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0082A4] bg-[#E2FCFF] hover:bg-[#0082A4] hover:text-white px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+              >
+                <Table2 size={14} /> Insert HTML Table
+              </button>
+            </div>
+            <p className="text-xs text-gray-500 mb-2">You can paste raw HTML here (e.g. &lt;h1&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;table&gt;). It will be rendered beautifully on the site.</p>
             <textarea 
+              ref={contentRef}
               name="content" 
               required 
               rows="15" 

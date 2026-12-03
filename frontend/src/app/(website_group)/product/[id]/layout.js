@@ -1,4 +1,6 @@
-﻿// Server Component — generateMetadata runs on server for SSR meta tags
+// Server Component — generateMetadata runs on server for SSR meta tags
+
+import { getProductSlug } from "@/lib/productUtils";
 
 const PROD_API = "https://puramentejewel.com/api";
 const SITE_URL = "https://puramentejewel.com";
@@ -7,7 +9,11 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
 
   try {
-    const res = await fetch(`${PROD_API}/products/${id}`, { cache: "no-store" });
+    const isObjectId = /^[0-9a-f]{24}$/i.test(id);
+    const endpoint = isObjectId
+      ? `${PROD_API}/products/${id}`
+      : `${PROD_API}/products/slug/${encodeURIComponent(String(id).trim().toLowerCase())}`;
+    const res = await fetch(endpoint, { cache: "no-store" });
     const data = await res.json();
     const product = data?.data;
 
@@ -27,7 +33,7 @@ export async function generateMetadata({ params }) {
       (product.description ? product.description.slice(0, 160) : "Handcrafted jewelry from Puramente Jewel.");
 
     const keywords = product.seo?.metaKeywords?.join(", ") || "";
-    const pageUrl = `${SITE_URL}/product/${product.slug || id}`;
+    const pageUrl = `${SITE_URL}/product/${getProductSlug(product) || id}`;
 
     return {
       title: metaTitle,
