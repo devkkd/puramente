@@ -12,14 +12,14 @@ const partnershipHighlights = [
     description:
       "Represent handcrafted sterling silver, brass, and gemstone collections crafted in Jaipur for global boutiques and brands.",
   },
+  // {
+  //   number: "02",
+  //   title: "Rewarding Commission Structure",
+  //   description:
+  //     "Earn transparent, competitive commissions on wholesale, private-label, and bespoke orders you introduce.",
+  // },
   {
     number: "02",
-    title: "Rewarding Commission Structure",
-    description:
-      "Earn transparent, competitive commissions on wholesale, private-label, and bespoke orders you introduce.",
-  },
-  {
-    number: "03",
     title: "Dedicated Sales & Export Support",
     description:
       "Get direct access to catalogs, sample coordination, fast quotes, and export logistics from our Jaipur team.",

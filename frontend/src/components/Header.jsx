@@ -220,7 +220,8 @@ export default function Header() {
     { name: "Make your Design", href: "/custom" },
     { name: "Exhibitions", href: "/exhibitions" },
     { name: "Fair Trade Practicing", href: "/fair-trade" },
-     { name: "Blogs", href: "/blogs" },
+    { name: "RJC Policy", href: "/TEST%20REPORT.pdf", isExternal: true },
+    { name: "Blogs", href: "/blogs" },
     { name: "Contact Us", href: "/contact" },
   ];
 
@@ -296,7 +297,7 @@ export default function Header() {
             <span className="font-playfair font-bold text-xl text-[#0082A4]">Menu</span>
             <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 text-gray-500 hover:bg-gray-100 rounded-full"><X size={24} /></button>
           </div>
-          <div className="flex-1 overflow-y-auto py-4 px-4 space-y-1">
+          <div className="flex-1 overflow-y-auto py-4 px-4  space-y-1">
             {mainNavLinks.map((link, i) => (
               <Link key={i} href={link.href} className="block px-4 py-3 rounded-xl hover:bg-gray-50 font-medium text-gray-800">{link.name}</Link>
             ))}
@@ -313,9 +314,22 @@ export default function Header() {
                 </div>
               )}
             </div>
-            {rightNavLinks.map((link, i) => (
-              <Link key={i} href={link.href} className="block px-4 py-3 rounded-xl hover:bg-gray-50 font-medium text-gray-800">{link.name}</Link>
-            ))}
+            {rightNavLinks.map((link, i) =>
+              link.isExternal ? (
+                <a
+                  key={i}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block px-4 py-3 rounded-xl hover:bg-gray-50 font-medium text-gray-800"
+                >
+                  {link.name}
+                </a>
+              ) : (
+                <Link key={i} href={link.href} className="block px-4 py-3 rounded-xl hover:bg-gray-50 font-medium text-gray-800">{link.name}</Link>
+              )
+            )}
             <div className="border-t border-gray-100 my-4"></div>
             <div className="px-4 py-3">
               <span className="text-xs font-bold text-gray-400 uppercase tracking-widest block mb-3">Language</span>
@@ -449,9 +463,9 @@ export default function Header() {
           <div className="max-w-[1400px] mx-auto px-6 py-1 flex items-center justify-between">
             
             {/* Empty space for alignment since slider moved up */}
-            <div className="w-30 hidden lg:block"></div>
+            <div className="w-10  hidden lg:block"></div>
 
-            <nav className="flex items-center justify-center  space-x-6">
+            <nav className="flex items-center justify-center  space-x-8">
               {mainNavLinks.map((link, index) => (
                 <Link key={index} href={link.href} className={`text-sm tracking-wide hover:text-white/80 transition-colors ${link.isBold ? "font-bold" : "font-medium"}`}>{link.name}</Link>
               ))}
@@ -468,9 +482,21 @@ export default function Header() {
                   ) : (<div className="px-4 py-2.5 text-sm text-gray-400">Loading...</div>)}
                 </div>
               </div>
-              {rightNavLinks.map((link, index) => (
-                <Link key={index} href={link.href} className="text-sm font-medium tracking-wide hover:text-white/80 transition-colors">{link.name}</Link>
-              ))}
+              {rightNavLinks.map((link, index) =>
+                link.isExternal ? (
+                  <a
+                    key={index}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium tracking-wide hover:text-white/80 transition-colors whitespace-nowrap"
+                  >
+                    {link.name}
+                  </a>
+                ) : (
+                  <Link key={index} href={link.href} className="text-sm font-medium tracking-wide hover:text-white/80 transition-colors whitespace-nowrap">{link.name}</Link>
+                )
+              )}
             </nav>
 
             <div className="w-48 flex items-center justify-end space-x-4 shrink-0">
