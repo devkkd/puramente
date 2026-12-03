@@ -27,7 +27,7 @@ const journeyData = [
   {
     year: "2026",
     title: "Two Decades Strong",
-    description: "Celebrating over 20 years of craftsmanship, we continue to push the boundaries of fashion jewelry, serving over 19 countries with the same dedication we had on day one.",
+    description: "Celebrating over 20 years of craftsmanship, we continue to push the boundaries of fashion jewelry, serving over 40+ countries with the same dedication we had on day one.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function OurStoryPage() {
         </h1>
 
         <p className="max-w-3xl text-gray-800 text-sm font-normal leading-relaxed">
-          Two Decades Of Crafting Exquisite Fashion Jewelry For The World's Most Discerning Retailers, Boutiques, And Luxury Brands From The Heart Of India To Over 19 Countries.
+          Two Decades Of Crafting Exquisite Fashion Jewelry For The World's Most Discerning Retailers, Boutiques, And Luxury Brands From The Heart Of India To Over 40+ Countries.
         </p>
       </section>
 
@@ -111,7 +111,7 @@ export default function OurStoryPage() {
 
             <div className="space-y-4 text-gray-700 text-sm font-normal leading-relaxed">
               <p>
-                <strong>Since 2005</strong>, we have served luxury high street boutiques, online retailers, private label brands, and wholesale buyers across more than 19 countries. Our clients trust us not only for our craftsmanship, but for our ability to translate vision into reality consistently, beautifully, and at scale.
+                <strong>Since 2005</strong>, we have served luxury high street boutiques, online retailers, private label brands, and wholesale buyers across more than 40+ countries. Our clients trust us not only for our craftsmanship, but for our ability to translate vision into reality consistently, beautifully, and at scale.
               </p>
               <p>
                 We specialize in brass and 925 sterling silver jewelry, offering an extensive open-line collection alongside fully bespoke custom design services. Every collection we produce is informed by the latest global fashion trends and every custom piece is a reflection of our partner brand's unique identity.
@@ -134,7 +134,7 @@ export default function OurStoryPage() {
               </div>
 
               <div className="p-6 lg:p-10 pr-0 flex flex-col justify-center">
-                <h3 className="font-playfair text-3xl lg:text-4xl font-bold text-gray-900 mb-1">19+</h3>
+                <h3 className="font-playfair text-3xl lg:text-4xl font-bold text-gray-900 mb-1">40+</h3>
                 <p className="text-gray-600 text-sm font-normal">Countries Served</p>
               </div>
 
