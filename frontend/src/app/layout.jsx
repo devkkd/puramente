@@ -30,7 +30,7 @@ export const metadata = {
     apple: "/images/logo/puramente fav icon.png",
   },
   verification: {
-    google: "4b0ce08cc06a9b52",
+    google: "u1gqVFpBY9uE21gs5ykT396K6qZx0AzGpq2hkviAx4E",
   },
 };
 
