@@ -220,8 +220,9 @@ export default function Header() {
   const rightNavLinks = [
     { name: "Make your Design", href: "/custom" },
     { name: "Exhibitions", href: "/exhibitions" },
+    { name: "Become an Agent", href: "/become-an-agent" },
     { name: "Fair Trade Practicing", href: "/fair-trade" },
-    { name: "RJC Policy", href: "/TEST%20REPORT.pdf", isExternal: true },
+    { name: "Test Report", href: "/TEST%20REPORT.pdf", isExternal: true },
     { name: "Blogs", href: "/blogs" },
     { name: "Contact Us", href: "/contact" },
   ];
@@ -461,12 +462,12 @@ export default function Header() {
 
         {/* BOTTOM ROW: Desktop Nav + Socials */}
         <div className="hidden lg:block border-t border-white/20 w-full">
-          <div className="max-w-[1400px] mx-auto px-6 py-1 flex items-center justify-between">
+          <div className="max-w-[1400px] mx-auto px-2 py-1 flex items-center  ">
             
             {/* Empty space for alignment since slider moved up */}
-            <div className="w-10  hidden lg:block"></div>
+            {/* <div className="w-10  hidden lg:block"></div> */}
 
-            <nav className="flex items-center justify-center  space-x-8">
+            <nav className="flex items-center justify-center  space-x-6">
               {mainNavLinks.map((link, index) => (
                 <Link key={index} href={link.href} className={`text-sm tracking-wide hover:text-white/80 transition-colors ${link.isBold ? "font-bold" : "font-medium"}`}>{link.name}</Link>
               ))}
@@ -500,7 +501,7 @@ export default function Header() {
               )}
             </nav>
 
-            <div className="w-48 flex items-center justify-end space-x-4 shrink-0">
+            <div className="w-44  flex items-center justify-end space-x-4 shrink-0">
               <Link href="https://facebook.com/puramenteinternational1" target="_blank" className="hover:text-white/70 transition-colors">
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" /></svg>
               </Link>
