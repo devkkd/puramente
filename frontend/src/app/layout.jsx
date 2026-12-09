@@ -29,6 +29,9 @@ export const metadata = {
     shortcut: "/images/logo/puramente fav icon.png",
     apple: "/images/logo/puramente fav icon.png",
   },
+  verification: {
+    google: "4b0ce08cc06a9b52",
+  },
 };
 
 export default function RootLayout({ children }) {
